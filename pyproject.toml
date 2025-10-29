@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "controlrl"
+version = "0.1.0"
+description = "Reinforcement Learning Framework for Control Systems with DLL-based Simulation"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Shuvangkar Das", email = "shuvangkarcdas@gmail.com"}
+]
+keywords = [
+    "reinforcement-learning",
+    "control-systems", 
+    "power-systems",
+    "simulation",
+    "gymnasium",
+    "stable-baselines3"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Hardware :: Mainframes",
+]
+
+dependencies = [
+    "numpy>=1.20.0",
+    "matplotlib>=3.3.0",
+    "gymnasium>=0.28.0",
+    "stable-baselines3>=2.0.0",
+    "tensorboard>=2.10.0",
+    "psutil>=5.8.0",
+    "torch>=1.12.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "isort>=5.10.0",
+    "mypy>=0.950",
+    "flake8>=4.0.0",
+    "pre-commit>=2.20.0",
+]
+docs = [
+    "sphinx>=4.5.0",
+    "sphinx-rtd-theme>=1.0.0",
+    "sphinx-autodoc-typehints>=1.18.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/shuvangkar/controlrl"
+Documentation = "https://github.com/shuvangkar/controlrl#readme"
+Repository = "https://github.com/shuvangkar/controlrl"
+"Bug Tracker" = "https://github.com/shuvangkar/controlrl/issues"
+
+[tool.setuptools]
+packages = ["controlrl"]
+
+[tool.setuptools.package-data]
+controlrl = ["*.dll", "*.so", "*.dylib"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=controlrl --cov-report=term-missing --cov-report=html"
