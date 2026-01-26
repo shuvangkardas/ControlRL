@@ -1,7 +1,9 @@
 
 ### Detailed Presentation and Tutorial
 
-[![Detailed Video About the Research and Python API](./thumbnail.png)](https://www.youtube.com/watch?v=VHaU37TVyg8)
+
+[![Detailed Video About the Research and Python API](https://img.youtube.com/vi/VHaU37TVyg8/0.jpg)](https://www.youtube.com/watch?v=VHaU37TVyg8)
+
 
 
 ### Continuous Development and Continuous Testing
